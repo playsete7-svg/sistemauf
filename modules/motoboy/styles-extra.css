@@ -1,0 +1,17 @@
+/* Ajuste visual da conta do entregador: ações compactas, acessíveis e preservando os data-action existentes. */
+  .moto-order-actions{align-items:stretch;gap:8px;margin-top:15px}
+  .moto-order-actions .moto-button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;font-size:11px;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;box-shadow:0 3px 0 rgba(0,0,0,.22);touch-action:manipulation}
+  .moto-order-actions .moto-button:hover:not(:disabled),.moto-order-actions .moto-button:focus-visible{filter:none;transform:translateY(-1px);box-shadow:0 5px 12px rgba(0,0,0,.24)}
+  .moto-order-actions .moto-button:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+  .moto-order-actions .moto-icon-action,.moto-order-actions .external-route{width:46px;flex:0 0 46px;padding:0;gap:0}
+  .moto-action-icon{display:inline-grid;place-items:center;line-height:1;font-size:18px;font-family:Arial,sans-serif;font-weight:800}
+  .moto-order-actions .external-route{font-size:0}
+  .moto-order-actions .external-route .moto-action-icon{font-size:18px}
+  .moto-code-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:11px;border-radius:10px}
+  .moto-code-form label{font-size:11px;line-height:1.35}
+  .moto-code-input{width:132px;min-height:44px;border-radius:10px;font-size:19px;letter-spacing:.22em}
+  .moto-code-form .moto-icon-action{width:46px;flex:0 0 46px;padding:0}
+  .moto-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  .moto-history-card{padding:12px}
+  .moto-history-card .moto-history{margin-top:0}
+  @media(max-width:520px){.moto-order-actions .moto-button{min-height:46px}.moto-order-actions .moto-icon-action,.moto-order-actions .external-route,.moto-code-form .moto-icon-action{width:48px;flex-basis:48px}.moto-code-form{grid-template-columns:minmax(0,1fr) 118px 48px}.moto-code-input{width:auto}}

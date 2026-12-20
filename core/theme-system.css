@@ -1,0 +1,845 @@
+/* Cardápio Real — sistema visual compartilhado */
+:root {
+  --brand-accent: #ff5a1f;
+  --brand-accent-strong: #d94111;
+  --brand-accent-soft: rgba(255,90,31,.13);
+  --brand-accent-rgb: 255,90,31;
+  --brand-accent-contrast: #24130c;
+  --ui-bg: #11100e;
+  --ui-surface: #1c1a17;
+  --ui-surface-raised: #25211d;
+  --ui-surface-soft: #181613;
+  --ui-text: #f4ede5;
+  --ui-text-secondary: #c5b9ae;
+  --ui-muted: #a59b91;
+  --ui-border: rgba(246,232,214,.13);
+  --ui-focus: rgba(var(--brand-accent-rgb),.45);
+  --ui-shadow: 0 14px 34px rgba(0,0,0,.18);
+  --primary: var(--brand-accent);
+  --primary-strong: var(--brand-accent-strong);
+  --bg: var(--ui-bg);
+  --card: var(--ui-surface);
+  --panel: var(--ui-surface-raised);
+  --muted: var(--ui-muted);
+  --line: var(--ui-border);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --ui-bg: #f3f5f8;
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #f8fafc;
+  --ui-surface-soft: #edf1f5;
+  --ui-text: #202a36;
+  --ui-text-secondary: #465466;
+  --ui-muted: #667487;
+  --ui-border: #d9e0e8;
+  --ui-focus: rgba(var(--brand-accent-rgb),.34);
+  --ui-shadow: 0 12px 30px rgba(27,39,54,.08);
+  --bg: var(--ui-bg);
+  --card: var(--ui-surface);
+  --panel: var(--ui-surface-raised);
+  --muted: var(--ui-muted);
+  --line: var(--ui-border);
+  color: var(--ui-text);
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Base tipográfica, foco e cor de marca compartilhada */
+html { background: var(--ui-bg); }
+body { color: var(--ui-text); }
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--ui-focus) !important;
+  outline-offset: 2px;
+}
+:where(.btn, .settings-pro-button.primary, .moto-button.primary, .garcom-button.primary,
+  .totem-add-btn, .totem-confirm-btn, #btnCheckout, #appearanceReset) {
+  --button-accent: var(--brand-accent);
+}
+.btn, .admin-tabs button.active, .settings-pro-button.primary,
+#settingsPanel .settings-pro-savebar .settings-pro-button.primary,
+#btnCheckout, .moto-button.primary, .garcom-button.primary,
+.totem-add-btn, .totem-confirm-btn, #appearanceReset {
+  background-color: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+}
+.btn, .admin-tabs button.active, .settings-pro-button.primary,
+#settingsPanel .settings-pro-savebar .settings-pro-button.primary,
+#btnCheckout, .moto-button.primary, .garcom-button.primary,
+.totem-add-btn, .totem-confirm-btn, #appearanceReset {
+  color: var(--brand-accent-contrast) !important;
+}
+.price, .item .info h3 span, .summary-row.total span:last-child,
+#settingsPanel .settings-pro-kicker, .brasa-checkout-kicker { color: var(--brand-accent) !important; }
+
+/* Refinamento profissional compartilhado: superfícies, ritmo e legibilidade */
+.admin-panel > h4, .settings-pro-title, .brasa-checkout-header h3,
+#financeiroPanel > h4, #customersPanel > h4 {
+  letter-spacing: -.025em;
+}
+.admin-panel > h4 { margin: 0 0 18px; }
+.side, .cart-panel, .item, .admin-panel, .settings-pro-summary-card,
+.settings-pro-status-card, .settings-pro-section, .kanban-column,
+.fin-card, .moto-panel, .garcom-panel, .totem-cart-panel {
+  border-radius: 14px;
+}
+.admin-tabs { gap: 8px; padding-bottom: 10px; }
+.admin-tabs button { min-height: 40px; padding: 0 14px; transition: background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease; }
+.admin-tabs button:hover { transform: translateY(-1px); }
+.settings-pro-field label { color: var(--ui-text-secondary); font-weight: 750; }
+.settings-pro-field input, .settings-pro-field textarea, .settings-pro-field select,
+#financeiroPanel input, #financeiroPanel select, #financeiroPanel textarea {
+  min-height: 42px; border-radius: 9px;
+}
+.kanban-column { padding: 12px; }
+.kanban-title { letter-spacing: .015em; }
+.fin-card, .settings-pro-summary-card { box-shadow: var(--ui-shadow); }
+.fin-table th, .admin-panel table th { font-weight: 800; letter-spacing: .02em; }
+.moto-stat, .garcom-stat { border-radius: 13px; }
+.moto-order-card, .garcom-table-card { border-radius: 13px; }
+.totem-product-card { border-radius: 14px !important; }
+
+/* Seletor de Aparência nas configurações da loja */
+#storeSettingsSection7 .appearance-intro { max-width: 720px; margin: 0 0 22px; color: var(--ui-muted); line-height: 1.65; }
+#storeSettingsSection7 .appearance-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); gap: 16px; align-items: stretch; }
+#storeSettingsSection7 .appearance-card { min-width: 0; padding: 19px; border: 1px solid var(--ui-border); border-radius: 14px; background: var(--ui-surface); box-shadow: var(--ui-shadow); }
+#storeSettingsSection7 .appearance-card h6 { margin: 0 0 7px; color: var(--ui-text); font-size: 14px; font-weight: 850; }
+#storeSettingsSection7 .appearance-card p { margin: 0 0 14px; color: var(--ui-muted); font-size: 12px; line-height: 1.55; }
+#storeSettingsSection7 .appearance-theme-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+#storeSettingsSection7 .appearance-theme-choice { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 2px 11px; min-height: 76px; padding: 12px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface-raised); color: var(--ui-text); text-align: left; cursor: pointer; transition: border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+#storeSettingsSection7 .appearance-theme-choice:hover { transform: translateY(-1px); }
+#storeSettingsSection7 .appearance-theme-choice.is-selected { border-color: var(--brand-accent); box-shadow: 0 0 0 3px var(--brand-accent-soft); }
+#storeSettingsSection7 .appearance-theme-choice .appearance-swatch { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ui-border); border-radius: 10px; }
+#storeSettingsSection7 .appearance-theme-choice[data-appearance-theme="light"] .appearance-swatch { background: linear-gradient(135deg,#fff 0 52%,#e9edf2 52%); color: #425064; }
+#storeSettingsSection7 .appearance-theme-choice[data-appearance-theme="dark"] .appearance-swatch { background: linear-gradient(135deg,#161411 0 52%,#302923 52%); color: #f1dfd1; }
+#storeSettingsSection7 .appearance-theme-choice strong { align-self: end; font-size: 12px; }
+#storeSettingsSection7 .appearance-theme-choice small { align-self: start; color: var(--ui-muted); font-size: 10px; }
+#storeSettingsSection7 .appearance-color-row { display: flex; align-items: center; gap: 12px; }
+#storeSettingsSection7 #appearancePrimaryColor { width: 54px; min-width: 54px; height: 44px; min-height: 44px; padding: 4px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface-raised); cursor: pointer; }
+#storeSettingsSection7 .appearance-color-value { color: var(--ui-text-secondary); font: 700 12px/1.3 "IBM Plex Mono",monospace; }
+#storeSettingsSection7 .appearance-preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px; border: 1px solid var(--ui-border); border-radius: 11px; background: var(--ui-surface-raised); }
+#storeSettingsSection7 .appearance-preview-copy { display: grid; gap: 4px; min-width: 0; }
+#storeSettingsSection7 .appearance-preview-copy strong { color: var(--ui-text); font-size: 12px; }
+#storeSettingsSection7 .appearance-preview-copy small { color: var(--ui-muted); font-size: 10px; }
+#storeSettingsSection7 .appearance-preview-action { flex: 0 0 auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: var(--brand-accent); color: var(--brand-accent-contrast); font-weight: 850; }
+#storeSettingsSection7 .appearance-reset { margin-top: 13px; min-height: 36px; padding: 0 12px; border: 1px solid var(--ui-border); border-radius: 9px; background: var(--ui-surface-raised); color: var(--ui-text-secondary); font-weight: 750; cursor: pointer; }
+#storeSettingsSection7 #appearanceFeedback { min-height: 18px; margin-top: 12px; color: var(--ui-muted); font-size: 11px; }
+
+/* Modo claro — experiência pública, administração, PDV e modais */
+html[data-theme="light"] body {
+  background: radial-gradient(circle at 82% -12%,rgba(var(--brand-accent-rgb),.07),transparent 30rem),var(--ui-bg) !important;
+  color: var(--ui-text) !important;
+}
+html[data-theme="light"] header.banner { border-color: var(--ui-border) !important; background: linear-gradient(115deg,#fff,#f2f5f8) !important; box-shadow: var(--ui-shadow) !important; }
+html[data-theme="light"] header.banner img.logo { background: #fff !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] header .meta h1, html[data-theme="light"] header .meta p { color: var(--ui-text) !important; }
+html[data-theme="light"] .search, html[data-theme="light"] .side, html[data-theme="light"] .cart-panel,
+html[data-theme="light"] .item, html[data-theme="light"] .modal .card,
+html[data-theme="light"] .admin-panel, html[data-theme="light"] .settings-pro-section,
+html[data-theme="light"] .settings-pro-summary-card, html[data-theme="light"] .settings-pro-status-card,
+html[data-theme="light"] .store-settings-nav, html[data-theme="light"] .kanban-column,
+html[data-theme="light"] .fin-card, html[data-theme="light"] .fin-kpi,
+html[data-theme="light"] .customer-card, html[data-theme="light"] .motoboy-card,
+html[data-theme="light"] #fiadoPanelRoot .fiado-panel-card,
+html[data-theme="light"] #fiadoPanelRoot .fiado-panel-kpi,
+html[data-theme="light"] #fiadoPanelRoot .fiado-panel-empty,
+html[data-theme="light"] .fiado-dialog-card {
+  background: var(--ui-surface) !important; background-image: none !important;
+  border-color: var(--ui-border) !important; color: var(--ui-text) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] .admin-tabs button, html[data-theme="light"] .categories button,
+html[data-theme="light"] .pill, html[data-theme="light"] .settings-pro-button.secondary {
+  background: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text-secondary) !important;
+}
+html[data-theme="light"] .admin-tabs button.active { background: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"] .categories button.active { background: var(--brand-accent-soft) !important; color: var(--brand-accent) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"] .item .info h3, html[data-theme="light"] .cart-panel h3,
+html[data-theme="light"] .modal .card h3, html[data-theme="light"] .modal .card h4,
+html[data-theme="light"] .settings-pro-title, html[data-theme="light"] .settings-pro-section-heading h5,
+html[data-theme="light"] #fiadoPanelRoot h5, html[data-theme="light"] .fiado-dialog-card h5,
+html[data-theme="light"] .fin-card h4 { color: var(--ui-text) !important; }
+html[data-theme="light"] .item .info p, html[data-theme="light"] .summary-row,
+html[data-theme="light"] .settings-pro-field small, html[data-theme="light"] .settings-pro-subtitle,
+html[data-theme="light"] .settings-pro-section-heading p, html[data-theme="light"] #fiadoPanelRoot p,
+html[data-theme="light"] .fiado-dialog-card p, html[data-theme="light"] .fin-card p { color: var(--ui-muted) !important; }
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+html[data-theme="light"] select, html[data-theme="light"] textarea {
+  background-color: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text) !important;
+}
+html[data-theme="light"] input::placeholder, html[data-theme="light"] textarea::placeholder { color: #8491a1 !important; }
+html[data-theme="light"] .admin-panel table, html[data-theme="light"] #financeiroPanel table,
+html[data-theme="light"] #fiadoPanelRoot table, html[data-theme="light"] .fiado-dialog-card table {
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .admin-panel table th, html[data-theme="light"] #financeiroPanel table th,
+html[data-theme="light"] #fiadoPanelRoot table th, html[data-theme="light"] .fiado-dialog-card table th {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .admin-panel table td, html[data-theme="light"] #financeiroPanel table td,
+html[data-theme="light"] #fiadoPanelRoot table td, html[data-theme="light"] .fiado-dialog-card table td {
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .footer-fixed { background: rgba(255,255,255,.96) !important; border-color: var(--ui-border) !important; color: var(--ui-text) !important; }
+html[data-theme="light"] .brasa-checkout-card { background: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text) !important; }
+html[data-theme="light"] .brasa-checkout-card :where(h2,h3,h4,strong,label) { color: var(--ui-text) !important; }
+html[data-theme="light"] .brasa-checkout-card :where(p,small,.brasa-checkout-subtitle) { color: var(--ui-muted) !important; }
+html[data-theme="light"] .brasa-pdv-rail, html[data-theme="light"] .brasa-pdv-step:not(.is-current) { background: var(--ui-surface-soft) !important; color: var(--ui-muted) !important; }
+html[data-theme="light"] .brasa-pdv-step.is-current { color: var(--brand-accent) !important; background: var(--brand-accent-soft) !important; }
+html[data-theme="light"] .fiado-dialog-card input { background: var(--ui-surface) !important; color: var(--ui-text) !important; }
+
+/* Entrega, garçons e operação: preserva o significado dos estados em ambos os temas */
+html[data-theme="light"] body.motoboy-mode, html[data-theme="light"] #motoboyApp,
+html[data-theme="light"] #motoboyApp .moto-shell, html[data-theme="light"] #motoboyApp .moto-panel,
+html[data-theme="light"] #motoboyApp .moto-side-card, html[data-theme="light"] #motoboyApp .moto-order-card,
+html[data-theme="light"] #motoboyApp .moto-stat {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #motoboyApp :where(h1,h2,h3,h4,strong,.moto-brand) { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoboyApp :where(p,small,.moto-order-meta,.moto-meta-item,.moto-empty) { color: var(--ui-muted) !important; }
+html[data-theme="light"] #motoboyApp .moto-button:not(.primary):not(.good):not(.danger):not(.pending) { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #garcomApp, html[data-theme="light"] #garcomApp .garcom-shell,
+html[data-theme="light"] #garcomApp .garcom-panel, html[data-theme="light"] #garcomApp .garcom-table-card,
+html[data-theme="light"] #garcomApp .garcom-stat, html[data-theme="light"] #garcomApp .garcom-current,
+html[data-theme="light"] #garcomApp .garcom-kitchen-board {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #garcomApp :where(h1,h2,h3,h4,strong,.garcom-table-card span) { color: var(--ui-text) !important; }
+html[data-theme="light"] #garcomApp :where(p,small,.garcom-note,.garcom-kitchen-row) { color: var(--ui-muted) !important; }
+html[data-theme="light"] #garcomApp .garcom-payment-grid button:not(.active),
+html[data-theme="light"] #garcomApp .garcom-menu-item,
+html[data-theme="light"] #garcomApp .garcom-item-qty button {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #garcomApp .garcom-payment-grid button.active { background: var(--brand-accent-soft) !important; color: var(--brand-accent) !important; border-color: var(--brand-accent) !important; }
+
+/* Autoatendimento: cobre conteúdo injetado dinamicamente pelo totem */
+html[data-theme="light"] #totemKioskOverlay { background: rgba(242,245,248,.97) !important; color: var(--ui-text) !important; }
+html[data-theme="light"] #totemKioskOverlay :where(.totem-welcome-screen,.totem-main,.totem-cart-panel,.totem-addon-modal,.totem-checkout-screen,.totem-checkout-section,.totem-product-card,.totem-cart-item,.totem-checkout-summary,.totem-empty,.totem-loading-screen,.totem-idle-warning) {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #totemKioskOverlay :where(h1,h2,h3,h4,h5,strong,.totem-price) { color: var(--ui-text) !important; }
+html[data-theme="light"] #totemKioskOverlay :where(p,small,.totem-description,.totem-empty,.totem-cart-empty-msg) { color: var(--ui-muted) !important; }
+html[data-theme="light"] #totemKioskOverlay :where(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #totemKioskOverlay .totem-cat-tab.active,
+html[data-theme="light"] #totemKioskOverlay .totem-addon-option.selected,
+html[data-theme="light"] #totemKioskOverlay .totem-pay-option.selected { background: var(--brand-accent-soft) !important; color: var(--brand-accent) !important; border-color: var(--brand-accent) !important; }
+
+/* Os overlays de acompanhamento e diálogo respeitam os dois temas */
+html[data-theme="light"] .live-delivery-map-panel { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] .live-delivery-map-head strong, html[data-theme="light"] .live-delivery-map-head span,
+html[data-theme="light"] .live-delivery-map-status, html[data-theme="light"] .live-delivery-map-legend { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] .ff-pix-shell, html[data-theme="light"] .ff-pix-card,
+html[data-theme="light"] .ff-pix-head, html[data-theme="light"] .ff-pix-exit-card {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .ff-pix-shell :where(h2,h3,strong,label) { color: var(--ui-text) !important; }
+html[data-theme="light"] .ff-pix-shell :where(p,small) { color: var(--ui-muted) !important; }
+
+@media (max-width: 760px) {
+  #storeSettingsSection7 .appearance-layout { grid-template-columns: 1fr; }
+  #storeSettingsSection7 .appearance-card { padding: 15px; }
+}
+@media (max-width: 420px) {
+  #storeSettingsSection7 .appearance-theme-choices { grid-template-columns: 1fr; }
+  #storeSettingsSection7 .appearance-preview { align-items: flex-start; flex-direction: column; }
+  #storeSettingsSection7 .appearance-preview-action { width: 100%; }
+}
+
+/* Áreas administrativas legadas com cores !important: maior especificidade para permitir o tema claro */
+html[data-theme="light"] #financeiroPanel .fin-card,
+html[data-theme="light"] #financeiroPanel .fin-kpi,
+html[data-theme="light"] #financeiroPanel .fin-tab,
+html[data-theme="light"] #financeiroPanel .fin-dre-row,
+html[data-theme="light"] #financeiroPanel .fin-dre-row.subtotal,
+html[data-theme="light"] #financeiroPanel [style*="background:#f9f9f9"] {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #financeiroPanel .fin-card *:not(button):not(input):not(select):not(textarea):not(.fin-badge) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #financeiroPanel .fin-card strong, html[data-theme="light"] #financeiroPanel .fin-kpi strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #financeiroPanel .fin-kpi.positive strong { color: #17633a !important; }
+html[data-theme="light"] #financeiroPanel .fin-kpi.negative strong { color: #a33124 !important; }
+html[data-theme="light"] #financeiroPanel .fin-table th { background: var(--ui-surface-soft) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .fin-table td { background: var(--ui-surface) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .fin-form-row input, html[data-theme="light"] #financeiroPanel .fin-form-row select { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .mp-observer-head,
+html[data-theme="light"] #financeiroPanel .mp-kpis article,
+html[data-theme="light"] #financeiroPanel .mp-table-wrap { background: var(--ui-surface) !important; background-image: none !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .mp-observer :where(h3,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #financeiroPanel .mp-observer :where(p,small,.mp-legend,.mp-kpis span) { color: var(--ui-muted) !important; }
+html[data-theme="light"] #financeiroPanel .mp-table th { background: var(--ui-surface-soft) !important; color: var(--ui-text) !important; }
+html[data-theme="light"] #financeiroPanel .mp-table td { background: var(--ui-surface) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .mp-refresh { background: var(--ui-surface) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #financeiroPanel .mp-status.paid { color: #17633a !important; background: #e8f5ec !important; }
+html[data-theme="light"] #financeiroPanel .mp-status.waiting { color: #83520c !important; background: #fff3d2 !important; }
+html[data-theme="light"] #financeiroPanel .mp-status.refund { color: #145b55 !important; background: #e7f4f1 !important; }
+html[data-theme="light"] #financeiroPanel .mp-status.closed { color: #536071 !important; background: #edf0f4 !important; }
+
+html[data-theme="light"] #estoquePanel .est-card,
+html[data-theme="light"] #estoquePanel .est-kpi,
+html[data-theme="light"] #estoquePanel .est-kpi-card,
+html[data-theme="light"] #estoquePanel .est-tab,
+html[data-theme="light"] #estoquePanel .est-table-wrap,
+html[data-theme="light"] #estoquePanel .est-empty {
+  background: var(--ui-surface) !important; background-image: none !important; color: var(--ui-text-secondary) !important;
+  border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #estoquePanel .est-card :where(h3,h4,h5,strong), html[data-theme="light"] #estoquePanel .est-kpi :where(strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #estoquePanel :where(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #estoquePanel table th { background: var(--ui-surface-soft) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #estoquePanel table td { background: var(--ui-surface) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+
+html[data-theme="light"] #settingsPanel #smartCouponAdminPanel [style*="background"]:not(button) {
+  background: var(--ui-surface) !important; background-image: none !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #settingsPanel #smartCouponAdminPanel [style*="background"]:not(button) :not(button):not(input):not(select):not(textarea) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #settingsPanel #smartCouponAdminPanel :where(h5,h6,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #settingsPanel #smartCouponAdminPanel :where(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+
+/* PDV: superfícies claras sem alterar cores semânticas de mesa, desconto ou pagamento */
+html[data-theme="light"] .pdv-pro { color: var(--ui-text) !important; }
+html[data-theme="light"] .pdv-pro :where(.pdv-pro-metric,.pdv-pro-rail,.pdv-pro-stage,.pdv-pro-cart,.pdv-pro-tables,.pdv-pro-product,.pdv-pro-table,.pdv-pro-channels,.pdv-pro-qty,.pdv-pro-context button) {
+  background: var(--ui-surface) !important; background-image: none !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .pdv-pro :where(.pdv-pro-title,.pdv-pro-cart-title,.pdv-pro-section-head h5,.pdv-pro-product h5,.pdv-pro-line h5,.pdv-pro-table strong,.pdv-pro-metric strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] .pdv-pro :where(.pdv-pro-subtitle,.pdv-pro-metric span,.pdv-pro-product p,.pdv-pro-empty,.pdv-pro-line p,.pdv-pro-note,.pdv-pro-section-head p) { color: var(--ui-muted) !important; }
+html[data-theme="light"] .pdv-pro :where(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] .pdv-pro :where(.pdv-pro-categories button,.pdv-pro-payments button:not(.active),.pdv-pro-button:not(.primary)) { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] .pdv-pro .pdv-pro-categories button.active, html[data-theme="light"] .pdv-pro .pdv-pro-payments button.active,
+html[data-theme="light"] .pdv-pro .pdv-pro-step.active { background: var(--brand-accent-soft) !important; color: var(--brand-accent) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"] .pdv-pro .pdv-pro-table.free em { color: #17633a !important; }
+html[data-theme="light"] .pdv-pro .pdv-pro-table.busy em { color: #83520c !important; }
+
+html[data-theme] .pdv-pro-button.primary,
+html[data-theme] .pdv-pro-finish,
+html[data-theme] #totemKioskOverlay .totem-checkout-btn,
+html[data-theme] #totemKioskOverlay .totem-addon-confirm,
+html[data-theme] #totemKioskOverlay .totem-welcome-btn {
+  background: var(--brand-accent) !important; border-color: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important;
+}
+html[data-theme] #totemKioskOverlay .totem-add-btn,
+html[data-theme] #totemKioskOverlay .totem-confirm-btn {
+  background-color: var(--brand-accent) !important; border-color: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Tipografia profissional unificada para cliente, administração e módulos operacionais */
+:root {
+  --ui-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ui-font-size-base: 14px;
+}
+html, body { font-family: var(--ui-font-sans); }
+body {
+  font-size: var(--ui-font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Seletores fortes para vencer fontes antigas definidas diretamente em cada módulo. */
+html[data-theme] body, html[data-theme] body * {
+  font-family: var(--ui-font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] #motoboyApp, html[data-theme] #motoboyApp *,
+html[data-theme] #garcomApp, html[data-theme] #garcomApp *,
+html[data-theme] #totemKioskOverlay, html[data-theme] #totemKioskOverlay *,
+html[data-theme] #foodFlowPixOverlay, html[data-theme] #foodFlowPixOverlay * {
+  font-family: var(--ui-font-sans) !important;
+}
+html[data-theme] body :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--ui-font-sans) !important;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+html[data-theme] body :is(small,label,th,.fin-badge,.pill,.chip,[class$="-badge"],[class$="-kicker"],[class$="-eyebrow"]) {
+  font-size: max(11px, .75rem) !important;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+
+
+/* Modo claro — correções de contraste apuradas na revisão módulo a módulo */
+html[data-theme="light"] #modal #modalTitle,
+html[data-theme="light"] #modal .customer-product-description { color: var(--ui-text) !important; }
+html[data-theme="light"] #modal .customer-product-description { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #modal > .card > div:last-child {
+  background: linear-gradient(to bottom, rgba(255,255,255,0), var(--ui-surface) 28%) !important;
+  border-top: 1px solid var(--ui-border);
+}
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card,
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card:hover,
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card.active,
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card .menu-category-name,
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card.active .menu-category-name {
+  color: var(--ui-text-secondary) !important;
+}
+html[data-theme="light"] #cats.menu-category-visual-nav > button.menu-category-card.active .menu-category-image {
+  border-color: var(--brand-accent-strong) !important;
+  box-shadow: 0 0 0 3px var(--brand-accent-soft), var(--ui-shadow) !important;
+}
+html[data-theme="light"] #cats.menu-category-visual-nav .menu-category-image-fallback { color: var(--ui-text) !important; }
+
+/* Carrinho em tela cheia: neutraliza fundos escuros e divisórias quase invisíveis */
+html[data-theme="light"] #cartPanel.cart-fullscreen-open,
+html[data-theme="light"] #cartPanel[style*="display: block"] {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #cartPanel h3 {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important;
+  border-bottom: 1px solid var(--ui-border); box-shadow: 0 4px 14px rgba(27,39,54,.06);
+}
+html[data-theme="light"] #cartPanel .cart-close {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #cartPanel #cartList > div { border-bottom-color: var(--ui-border) !important; }
+html[data-theme="light"] #cartPanel .cart-summary,
+html[data-theme="light"] #cartPanel .summary-row { color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #cartPanel .summary-row.total { color: var(--ui-text) !important; }
+
+/* Perfil do cliente: cartões, navegação, endereços e pedidos */
+html[data-theme="light"] #profileModal .client-profile-shell,
+html[data-theme="light"] #profileModal .client-profile-header,
+html[data-theme="light"] #profileModal .client-profile-nav,
+html[data-theme="light"] #profileModal .client-profile-sidebar,
+html[data-theme="light"] #profileModal .client-profile-sidebar-card,
+html[data-theme="light"] #profileModal .client-profile-metric,
+html[data-theme="light"] #profileModal .client-profile-injection-card,
+html[data-theme="light"] #profileModal .client-profile-list-card,
+html[data-theme="light"] #profileModal .client-profile-address-row,
+html[data-theme="light"] #profileModal .client-profile-add-address,
+html[data-theme="light"] #profileModal .client-profile-orders > div,
+html[data-theme="light"] #profileModal .client-profile-footer {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+  box-shadow: var(--ui-shadow);
+}
+html[data-theme="light"] #profileModal .client-profile-nav button,
+html[data-theme="light"] #profileModal .client-profile-list > div,
+html[data-theme="light"] #profileModal .client-profile-orders button {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #profileModal .client-profile-nav button.is-active {
+  background: var(--brand-accent-soft) !important; color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important;
+}
+html[data-theme="light"] #profileModal :is(.client-profile-identity-copy h2,.client-profile-section-heading h3,.client-profile-injection-card h5,.client-profile-list-card h4,.client-profile-sidebar-card strong,.client-profile-metric strong,.client-profile-address-row strong,.client-profile-orders strong) {
+  color: var(--ui-text) !important;
+}
+html[data-theme="light"] #profileModal :is(.client-profile-identity-copy p,.client-profile-sidebar-card p,.client-profile-section-note,.client-profile-metric span,.client-profile-metric small,.client-profile-address-row,.client-profile-list,.client-profile-footer) {
+  color: var(--ui-text-secondary) !important;
+}
+html[data-theme="light"] #profileModal :is(.client-profile-kicker,.client-profile-card-kicker) { color: var(--ui-muted) !important; }
+html[data-theme="light"] #profileModal .client-profile-status { background: #e9f6ed !important; color: #17633a !important; border-color: #b8dec2 !important; }
+html[data-theme="light"] #profileModal .client-profile-close { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #profileModal .client-profile-logout { background: #fff1ef !important; color: #8a3028 !important; border-color: #e7b8b3 !important; }
+html[data-theme="light"] #profileModal .client-profile-add-address-row input { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #profileModal .client-profile-injection-card > div,
+html[data-theme="light"] #profileModal .client-profile-list > div,
+html[data-theme="light"] #profileModal .client-profile-orders > div { border-color: var(--ui-border) !important; }
+html[data-theme="light"] #profileModal .client-profile-list .pill,
+html[data-theme="light"] #profileModal .client-profile-orders button { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #smartCouponOffer { background: #fff8ed !important; color: var(--ui-text-secondary) !important; border-color: #ead4b2 !important; }
+html[data-theme="light"] #smartCouponOffer :is(h5,p,div) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #smartCouponOffer h5 { color: #7b4c13 !important; }
+
+/* Checkout e pagamento: cabeçalho/rodapé sticky e revisão Pix */
+html[data-theme="light"] #checkoutModal .brasa-checkout-header,
+html[data-theme="light"] #checkoutModal .brasa-checkout-footer {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #checkoutModal .brasa-checkout-header :is(h1,h2,h3,h4,p,span,small),
+html[data-theme="light"] #checkoutModal .brasa-checkout-footer :is(p,span,small,label) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #checkoutModal .brasa-checkout-header :is(h1,h2,h3,h4,strong),
+html[data-theme="light"] #checkoutModal .brasa-checkout-footer strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #checkoutModal .brasa-order-ticket { background: var(--ui-surface-soft) !important; border-color: var(--ui-border) !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #checkoutModal .brasa-order-ticket :is(h3,h4,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #checkoutModal .brasa-order-ticket :is(p,small,span) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #checkoutModal .checkout-review-pix-notice { background: #fff1e9 !important; color: #713018 !important; border-left-color: #c84620 !important; }
+html[data-theme="light"] #checkoutModal .checkout-review-pix-notice strong { color: #54200f !important; }
+
+/* Vendas, clientes e motoboys no painel administrativo */
+html[data-theme="light"] #salesPanel .brasa-report-toolbar,
+html[data-theme="light"] #salesPanel .brasa-crm-toolbar,
+html[data-theme="light"] #salesPanel .brasa-motoboy-toolbar,
+html[data-theme="light"] #salesPanel .brasa-kpi-card,
+html[data-theme="light"] #salesPanel .brasa-analytics-card,
+html[data-theme="light"] #salesPanel .brasa-table-wrap,
+html[data-theme="light"] #salesPanel .side,
+html[data-theme="light"] #customersPanel .brasa-client-card,
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card,
+html[data-theme="light"] .brasa-detail-card,
+html[data-theme="light"] .brasa-detail-section {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #salesPanel :is(.brasa-module-heading h3,.brasa-kpi-card strong,.brasa-analytics-card h5,.brasa-data-table td strong,.side h5),
+html[data-theme="light"] #customersPanel .brasa-card-title strong,
+html[data-theme="light"] #motoboysPanel .brasa-card-title strong,
+html[data-theme="light"] .brasa-detail-card :is(h3,h4,h5,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #salesPanel :is(.brasa-module-heading p,.brasa-module-meta,.brasa-kpi-card span,.brasa-kpi-card em,.brasa-analytics-card p,.brasa-data-table th,.brasa-data-table td,.brasa-data-table .muted,.brasa-table-empty,.brasa-detail-line,.brasa-detail-order small),
+html[data-theme="light"] #customersPanel :is(.brasa-card-title small,.brasa-card-subline,.brasa-card-metrics span),
+html[data-theme="light"] #motoboysPanel :is(.brasa-card-title small,.brasa-card-subline,.brasa-card-metrics span),
+html[data-theme="light"] .brasa-detail-card :is(p,small,.brasa-detail-line) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #salesPanel .brasa-report-toolbar label,
+html[data-theme="light"] #salesPanel .brasa-crm-toolbar label,
+html[data-theme="light"] #salesPanel .brasa-motoboy-toolbar label { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #salesPanel :is(.brasa-report-toolbar input,.brasa-report-toolbar select,.brasa-crm-toolbar input,.brasa-crm-toolbar select,.brasa-motoboy-toolbar input,.brasa-motoboy-toolbar select,.brasa-motoboy-select) {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #salesPanel .brasa-report-toolbar .period-btn { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #salesPanel .brasa-report-toolbar .period-btn.active { background: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"] #salesPanel .brasa-chip.good { color: #17633a !important; background: #e8f5ec !important; }
+html[data-theme="light"] #salesPanel .brasa-chip.warn { color: #83520c !important; background: #fff3d2 !important; }
+html[data-theme="light"] #salesPanel .brasa-chip.danger { color: #9b3027 !important; background: #fff0ed !important; }
+html[data-theme="light"] #salesPanel .brasa-chip.info { color: #245b8f !important; background: #edf5fc !important; }
+html[data-theme="light"] .brasa-detail-card .brasa-detail-section h5 { color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] .brasa-detail-card .brasa-detail-order-head { color: var(--ui-text) !important; }
+
+/* Marketing/flyers: card e legenda tinham texto bege-claro sobre fundo branco */
+html[data-theme="light"] #marketingPanel .marketing-flyer-config,
+html[data-theme="light"] #marketingPanel .marketing-flyer-item { background: var(--ui-surface-soft) !important; border-color: var(--ui-border) !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #marketingPanel .marketing-flyer-config label,
+html[data-theme="light"] #marketingPanel .marketing-flyer-item-name { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #marketingPanel .marketing-flyer-config :is(input,select,textarea),
+html[data-theme="light"] #marketingPanel .marketing-flyer-item :is(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #marketingPanel .marketing-flyer-feedback { color: #17633a !important; }
+
+/* Estoque: restaura texto de apoio sobre cartões e KPIs claros */
+html[data-theme="light"] #estoquePanel .est-card :where(p,span,div,label,small,em):not(.est-status):not(.est-badge):not(.est-positive):not(.est-negative),
+html[data-theme="light"] #estoquePanel .est-kpi :where(span,small,em),
+html[data-theme="light"] #estoquePanel .est-kpi-card :where(span,small,em) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #estoquePanel .est-card :where(h3,h4,h5,strong),
+html[data-theme="light"] #estoquePanel .est-kpi :where(strong),
+html[data-theme="light"] #estoquePanel .est-kpi-card :where(strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #estoquePanel :is(.est-status,.est-badge,.est-positive,.est-negative) { color: var(--ui-text-secondary) !important; }
+
+/* PDV: quadros e diálogos gerados dinamicamente seguem a paleta clara */
+html[data-theme="light"] .pdv-kanban {
+  --pk-bg: var(--ui-bg); --pk-panel: var(--ui-surface); --pk-panel2: var(--ui-surface-soft);
+  --pk-line: var(--ui-border); --pk-text: var(--ui-text); --pk-muted: var(--ui-muted);
+  color: var(--ui-text) !important;
+}
+html[data-theme="light"] .pdv-kanban-column,
+html[data-theme="light"] .pdv-kanban-column > header,
+html[data-theme="light"] .pdv-kanban-order,
+html[data-theme="light"] .pdv-kanban-catalog,
+html[data-theme="light"] .pdv-kanban-dialog,
+html[data-theme="light"] .pdv-kanban-product,
+html[data-theme="light"] .pdv-table-picker button,
+html[data-theme="light"] .pdv-kanban-empty,
+html[data-theme="light"] .pdv-pro-customer-dialog {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] .pdv-kanban :is(h2,h3,h4,strong,.pdv-kanban-order > footer > strong),
+html[data-theme="light"] .pdv-pro-customer-dialog h3 { color: var(--ui-text) !important; }
+html[data-theme="light"] .pdv-kanban :is(p,small,.pdv-dialog-head p,.pdv-catalog-head p,.pdv-order-items,.pdv-order-items p,.pdv-kanban-empty span,.pdv-kanban-empty.next),
+html[data-theme="light"] .pdv-pro-customer-dialog p,
+html[data-theme="light"] .pdv-pro-customer-dialog label { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] .pdv-kanban .pdv-table-picker button,
+html[data-theme="light"] .pdv-kanban .pdv-order-actions button:not(:first-child),
+html[data-theme="light"] .pdv-kanban .pdv-kanban-secondary,
+html[data-theme="light"] .pdv-payment-options button {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] .pdv-kanban .pdv-payment-options button.active { background: var(--brand-accent-soft) !important; color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] .pdv-kanban .pdv-table-picker button span { color: #17633a !important; }
+html[data-theme="light"] .pdv-kanban .pdv-kanban-overlay .pdv-kanban-dialog,
+html[data-theme="light"] .pdv-kanban-overlay .pdv-kanban-dialog { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-kanban-dialog :is(h2,h3,h4,strong,label) { color: var(--ui-text) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-kanban-dialog :is(p,small,span) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-payment-options button { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-payment-options button.active { background: var(--brand-accent-soft) !important; color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-kanban-primary,
+html[data-theme="light"] .pdv-pro-customer-dialog .primary { background: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"] .pdv-kanban-overlay .pdv-kanban-secondary { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] .pdv-pro-customer-dialog input { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+
+/* Motoboy: pedidos e todos os estados têm texto legível sobre cartões brancos */
+html[data-theme="light"] #motoboyApp :is(.moto-order-number,.moto-order-total,.moto-item-list,.moto-meta-item strong,.moto-history-row strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoboyApp :is(.moto-stat span,.moto-stat em,.moto-order-total small,.moto-meta-item span,.moto-history-row span,.moto-item-list,.moto-order-meta) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboyApp .moto-stat.good strong { color: #17633a !important; }
+html[data-theme="light"] #motoboyApp .moto-stat.warn strong { color: #83520c !important; }
+html[data-theme="light"] #motoboyApp .moto-stat.accent strong { color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] #motoboyApp .moto-order-status.offer { color: #83520c !important; background: #fff3d2 !important; }
+html[data-theme="light"] #motoboyApp .moto-order-status.active { color: #17633a !important; background: #e8f5ec !important; }
+html[data-theme="light"] #motoboyApp .moto-order-status.done { color: #245b8f !important; background: #edf5fc !important; }
+html[data-theme="light"] #motoboyApp .moto-link { color: #245b8f !important; text-decoration: underline; }
+html[data-theme="light"] #motoboyApp .moto-queue-next { color: #245b8f !important; background: #edf5fc !important; border-color: #c4dced !important; }
+html[data-theme="light"] #motoboyApp .moto-queue-next strong { color: #245b8f !important; }
+html[data-theme="light"] #motoboyApp .moto-queue-locked { color: var(--ui-text-secondary) !important; background: var(--ui-surface-soft) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #motoboyApp .moto-queue-locked strong { color: #83520c !important; }
+html[data-theme="light"] #motoboyApp .moto-notice { color: #17633a !important; background: #e8f5ec !important; border-color: #b8dec2 !important; }
+html[data-theme="light"] #motoboyApp .moto-notice.warning { color: #83520c !important; background: #fff3d2 !important; border-color: #e9cf8f !important; }
+html[data-theme="light"] #motoboyApp .moto-notice.error { color: #8a3028 !important; background: #fff0ed !important; border-color: #e7b8b3 !important; }
+html[data-theme="light"] #motoCancellationModal { background: rgba(25,35,48,.38) !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-dialog {
+  background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-dialog :is(h2,label,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-dialog p { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-order { color: #83520c !important; background: #fff8e8 !important; border-color: #e9cf8f !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-warning { color: #713018 !important; background: #fff1e9 !important; border-color: #c84620 !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-field :is(select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"] #motoCancellationModal .moto-cancellation-actions .cancel-close { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+
+/* Garçom: métricas brancas do histórico voltam a usar texto escuro */
+html[data-theme="light"] #garcomHistoryModal .garcom-history-kpi { background: var(--ui-surface) !important; border-color: var(--ui-border) !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #garcomHistoryModal .garcom-history-kpi strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #garcomHistoryModal .garcom-history-kpi span { color: var(--ui-muted) !important; }
+
+/* Totem: o CSS dinâmico do quiosque também respeita a escolha de tema claro */
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay {
+  background: rgba(242,245,248,.98) !important; color: var(--ui-text) !important;
+}
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(.totem-welcome-screen,.totem-main,.totem-cart-panel,.totem-addon-modal,.totem-checkout-screen,.totem-checkout-section,.totem-product-card,.totem-cart-item,.totem-checkout-summary,.totem-empty,.totem-loading-screen,.totem-idle-warning,.totem-cart-header,.totem-cart-footer,.totem-addon-group,.totem-addon-option) {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(h1,h2,h3,h4,h5,strong,b,.totem-price,.totem-total,.totem-product-name) { color: var(--ui-text) !important; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(p,small,label,.totem-description,.totem-empty,.totem-cart-empty-msg,.totem-checkout-hint) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(input,select,textarea) { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(input,textarea)::placeholder { color: var(--ui-muted) !important; opacity: 1; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(.totem-pay-option:not(.selected),.totem-cat-tab:not(.active),.totem-addon-option:not(.selected)) { background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(.totem-pay-option.selected,.totem-cat-tab.active,.totem-addon-option.selected) { background: var(--brand-accent-soft) !important; color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important; }
+html[data-theme="light"][data-theme="light"] #totemKioskOverlay :is(.totem-add-btn,.totem-confirm-btn,.totem-checkout-btn,.totem-addon-confirm,.totem-welcome-btn) { background: var(--brand-accent) !important; color: var(--brand-accent-contrast) !important; border-color: var(--brand-accent) !important; }
+html[data-theme="light"][data-theme="light"] #totemsPanel :is(.totem-admin-section,.totem-admin-card,.totem-admin-credential-card,.totem-admin-stat,.totem-admin-history-box) {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"][data-theme="light"] #totemsPanel :is(h3,h4,h5,strong,b) { color: var(--ui-text) !important; }
+html[data-theme="light"][data-theme="light"] #totemsPanel :is(p,small,label,span) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"][data-theme="light"] #totemsPanel .totem-admin-status { color: #17633a !important; }
+
+
+/* O cabeçalho legado não usa .meta; força contraste sobre o banner em tema claro. */
+html[data-theme="light"] header.banner.store-header :is(h1,h2,h3,p,small,.store-address,.store-status),
+html[data-theme="light"] header.banner :is(.store-header-title,.store-header-address,.store-header-meta) {
+  color: var(--ui-text-secondary) !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] header.banner.store-header h1 { color: var(--ui-text) !important; }
+
+/* Placeholders circulares das categorias: fundo claro, letras escuras e aro definido. */
+html[data-theme="light"] #cats.menu-category-visual-nav .menu-category-image {
+  background: var(--ui-surface-soft) !important;
+  background-image: none !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #cats.menu-category-visual-nav .menu-category-image-fallback {
+  color: var(--ui-text) !important;
+}
+
+/* Kanban de pedidos do administrador — colunas, cartões e resumo no modo claro. */
+html[data-theme="light"] #adminModal #ordersPanel .kanban-column {
+  background: linear-gradient(145deg, var(--ui-surface-raised), var(--ui-surface)) !important;
+  background-image: linear-gradient(145deg, var(--ui-surface-raised), var(--ui-surface)) !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .kanban-title {
+  background: var(--ui-surface-soft) !important; background-image: none !important;
+  color: var(--ui-text) !important; border-color: var(--ui-border) !important; box-shadow: none !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel #col_pending > .kanban-title { background: #fff3d2 !important; color: #83520c !important; }
+html[data-theme="light"] #adminModal #ordersPanel #col_in_production > .kanban-title { background: #edf5fc !important; color: #245b8f !important; }
+html[data-theme="light"] #adminModal #ordersPanel #col_ready_for_delivery > .kanban-title { background: #edf5fc !important; color: #245b8f !important; }
+html[data-theme="light"] #adminModal #ordersPanel #col_delivered > .kanban-title { background: #e8f5ec !important; color: #17633a !important; }
+html[data-theme="light"] #adminModal #ordersPanel .orders-history-summary {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .order-card {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .order-card-header {
+  background: var(--ui-surface-raised) !important; color: var(--ui-text) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .order-card-header span,
+html[data-theme="light"] #adminModal #ordersPanel .order-card-header strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-card-compact,
+html[data-theme="light"] #adminModal #ordersPanel .order-card-expanded,
+html[data-theme="light"] #adminModal #ordersPanel .order-details { background: transparent !important; color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-details b,
+html[data-theme="light"] #adminModal #ordersPanel .order-details strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-details hr { border-top-color: var(--ui-border) !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-badge {
+  background: var(--ui-surface-soft) !important; color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-status-badge.new,
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-status-badge.pending { background: #fff3d2 !important; color: #83520c !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-status-badge.in_production,
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-status-badge.ready { background: #edf5fc !important; color: #245b8f !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-compact-status-badge.delivered { background: #e8f5ec !important; color: #17633a !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-expand-btn,
+html[data-theme="light"] #adminModal #ordersPanel .order-track-btn {
+  background: var(--ui-surface-soft) !important; color: var(--brand-accent-strong) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .order-expand-btn:hover,
+html[data-theme="light"] #adminModal #ordersPanel .order-track-btn:hover { background: var(--brand-accent-soft) !important; }
+html[data-theme="light"] #adminModal #ordersPanel .decision-actions,
+html[data-theme="light"] #adminModal #ordersPanel .payment-waiting-note,
+html[data-theme="light"] #adminModal #ordersPanel .acceptance-countdown {
+  background: #fff8e8 !important; color: #713f0b !important; border-color: #ead4a2 !important;
+}
+html[data-theme="light"] #adminModal #ordersPanel .payment-order-state.waiting { background: #fff3d2 !important; color: #83520c !important; border-color: #e9cf8f !important; }
+html[data-theme="light"] #adminModal #ordersPanel .payment-order-state.paid { background: #e8f5ec !important; color: #17633a !important; border-color: #b8dec2 !important; }
+html[data-theme="light"] #adminModal #ordersPanel .payment-order-state.refund { background: #edf5fc !important; color: #245b8f !important; border-color: #c4dced !important; }
+html[data-theme="light"] #adminModal #ordersPanel .order-customer-alert { background: #e8f5ec !important; color: #17633a !important; border-color: #b8dec2 !important; }
+html[data-theme="light"] #adminModal #ordersPanel .decision-label { color: #713f0b !important; }
+
+/* CRM e relatório de vendas — navegação lateral e cartões de clientes/KPIs. */
+html[data-theme="light"] #salesPanel .sales-report-sidebar {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #salesPanel .sales-report-nav-button,
+html[data-theme="light"] #salesPanel .sales-report-nav-button:not(.is-active) {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #salesPanel .sales-report-nav-button :is(span,small,strong) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #salesPanel .sales-report-nav-button.is-active {
+  background: var(--brand-accent-soft) !important; background-image: none !important;
+  color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important;
+}
+html[data-theme="light"] #salesPanel .sales-report-nav-button.is-active :is(span,small,strong) { color: var(--ui-text) !important; }
+html[data-theme="light"] #salesPanel .sales-report-nav-button small { color: var(--ui-muted) !important; }
+html[data-theme="light"] #salesPanel .sales-report-nav-button.is-active small { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #salesPanel .brasa-module-heading small,
+html[data-theme="light"] #customersPanel .brasa-module-heading small { color: #9b3d18 !important; }
+html[data-theme="light"] #salesPanel .brasa-module-meta,
+html[data-theme="light"] #customersPanel .brasa-module-meta,
+html[data-theme="light"] #customersPanel .brasa-module-heading p { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #customersPanel .brasa-kpi-card {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #customersPanel .brasa-kpi-card strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #customersPanel .brasa-kpi-card.good strong { color: #17633a !important; }
+html[data-theme="light"] #customersPanel .brasa-kpi-card.accent strong { color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] #customersPanel .brasa-kpi-card.warn strong { color: #83520c !important; }
+html[data-theme="light"] #customersPanel .brasa-kpi-card :is(span,small,em) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #customersPanel .brasa-client-card .brasa-card-title strong,
+html[data-theme="light"] #customersPanel .brasa-client-card .brasa-card-metrics strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #customersPanel .brasa-client-card :is(.brasa-card-title small,.brasa-card-subline,.brasa-card-metrics span,.brasa-card-metrics small) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #customersPanel .brasa-avatar { background: var(--brand-accent-soft) !important; color: var(--brand-accent-strong) !important; border-color: #efc0ac !important; }
+html[data-theme="light"] #customersPanel .brasa-chip.danger { background: #fff0ed !important; color: #9b3027 !important; border-color: #e7b8b3 !important; }
+
+/* Configurações da loja — o formulário não deve reservar uma coluna dark para o rodapé. */
+html[data-theme="light"] #settingsPanel .settings-pro-form { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme="light"] #settingsPanel .settings-pro-savebar {
+  grid-column: 1 / -1 !important; position: static !important; inset: auto !important;
+  width: 100% !important; min-height: 0 !important; height: auto !important; align-self: start !important;
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important;
+  padding: 14px 16px !important; border: 1px solid var(--ui-border) !important; border-radius: 12px !important;
+  background: var(--ui-surface-raised) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; box-shadow: none !important;
+}
+html[data-theme="light"] #settingsPanel .settings-pro-summary-card strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #settingsPanel .settings-pro-summary-card small { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #settingsPanel .store-settings-nav button,
+html[data-theme="light"] #settingsPanel .store-settings-nav button:not(.is-active) {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #settingsPanel .store-settings-nav button :is(strong,small) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #settingsPanel .store-settings-nav button.is-active {
+  background: var(--brand-accent-soft) !important; background-image: none !important;
+  color: var(--ui-text) !important; border-color: var(--brand-accent-strong) !important;
+}
+html[data-theme="light"] #settingsPanel .store-settings-nav button.is-active :is(strong,small) { color: var(--ui-text) !important; }
+html[data-theme="light"] #settingsPanel .settings-pro-savebar .settings-pro-feedback { color: var(--ui-text-secondary) !important; }
+
+/* Indicadores e cartões da equipe de entrega/salão: números e metadados escuros em cards claros. */
+html[data-theme="light"] #motoboysPanel .brasa-module-heading small,
+html[data-theme="light"] #garconsPanel .brasa-module-heading small { color: #9b3d18 !important; }
+html[data-theme="light"] #motoboysPanel .brasa-module-heading p,
+html[data-theme="light"] #garconsPanel .brasa-module-heading p { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-module-meta,
+html[data-theme="light"] #garconsPanel .brasa-module-meta { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card,
+html[data-theme="light"] #garconsPanel .brasa-kpi-card {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card strong,
+html[data-theme="light"] #garconsPanel .brasa-kpi-card strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card.good strong,
+html[data-theme="light"] #garconsPanel .brasa-kpi-card.good strong { color: #17633a !important; }
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card.accent strong,
+html[data-theme="light"] #garconsPanel .brasa-kpi-card.accent strong { color: var(--brand-accent-strong) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card.warn strong,
+html[data-theme="light"] #garconsPanel .brasa-kpi-card.warn strong { color: #83520c !important; }
+html[data-theme="light"] #motoboysPanel .brasa-kpi-card :is(span,small,em),
+html[data-theme="light"] #garconsPanel .brasa-kpi-card :is(span,small,em) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card .brasa-card-title strong,
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card .brasa-card-metrics strong,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card .brasa-card-title strong,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card .brasa-card-metrics strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card :is(.brasa-card-title small,.brasa-card-subline,.brasa-card-metrics span,.brasa-card-metrics small),
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card :is(.brasa-card-title small,.brasa-card-subline,.brasa-card-metrics span,.brasa-card-metrics small) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-avatar,
+html[data-theme="light"] #garconsPanel .brasa-avatar { background: var(--brand-accent-soft) !important; color: var(--brand-accent-strong) !important; border-color: #efc0ac !important; }
+
+/* Financeiro — comunicação do estado e códigos do observador devem seguir o tema claro. */
+html[data-theme="light"] #financeiroPanel .mp-health {
+  background: #fff8e8 !important; background-image: none !important; color: #713f0b !important; border-color: #ead4a2 !important;
+}
+html[data-theme="light"] #financeiroPanel .mp-health :is(strong,b,span,small,p) { color: #713f0b !important; }
+html[data-theme="light"] #financeiroPanel .mp-observer code,
+html[data-theme="light"] #financeiroPanel .mp-table code { color: #245b8f !important; background: #edf5fc !important; border-color: #c4dced !important; }
+html[data-theme="light"] #financeiroPanel .mp-eyebrow { color: #9b3d18 !important; }
+
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card {
+  background: var(--ui-surface) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important; box-shadow: var(--ui-shadow) !important;
+}
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card strong,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card strong { color: var(--ui-text) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card :is(span,small,em),
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card :is(span,small,em) { color: var(--ui-text-secondary) !important; }
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card button:not(.primary),
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card button:not(.primary) {
+  background: var(--ui-surface-soft) !important; background-image: none !important;
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card .whatsapp,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card .whatsapp {
+  background: #e8f5ec !important; color: #17633a !important; border-color: #b8dec2 !important;
+}
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-card .brasa-motoboy-status.danger,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-card .brasa-motoboy-status.danger {
+  background: #fff0ed !important; color: #9b3027 !important; border-color: #e7b8b3 !important;
+}
+html[data-theme="light"] #motoboysPanel .brasa-motoboy-identity-icon,
+html[data-theme="light"] #garconsPanel .brasa-motoboy-identity-icon { background: var(--brand-accent-soft) !important; color: var(--brand-accent-strong) !important; }
+
+/* Totem — texto inline do estado vazio, com contraste consistente sobre superfícies claras. */
+html[data-theme="light"] #totemsPanel #totemAdminRoot > div[style*="text-align:center"] { color: var(--ui-text-secondary) !important; }
+
+/* Marketing — ação destrutiva com semântica e contraste claros. */
+html[data-theme="light"] #marketingPanel .marketing-flyer-remove {
+  background: #fff0ed !important; background-image: none !important;
+  color: #9b3027 !important; border-color: #e7b8b3 !important;
+}
+
+/* PDV — estados auxiliares, ícones e vazios do kanban não devem herdar o laranja pálido dark. */
+html[data-theme="light"] #pdvPanel .pdv-kanban-status {
+  background: #fff0e8 !important; color: #9b3d18 !important; border-color: #efc0ac !important;
+}
+html[data-theme="light"] #pdvPanel .pdv-kanban-icon,
+html[data-theme="light"] #pdvPanel .pdv-kanban-add {
+  background: var(--brand-accent-soft) !important; color: var(--brand-accent-strong) !important; border-color: #efc0ac !important;
+}
+html[data-theme="light"] #pdvPanel .pdv-kanban-empty {
+  color: var(--ui-text-secondary) !important; border-color: var(--ui-border) !important;
+}
+html[data-theme="light"] #pdvPanel .pdv-kanban-empty span { color: var(--ui-muted) !important; }
+html[data-theme="light"] #pdvPanel .pdv-kanban-empty.next { color: var(--ui-text-secondary) !important; }

@@ -1,0 +1,33 @@
+/* Fotos dos produtos no PDV profissional e no catálogo do salão */
+  .pdv-pro-product{min-height:238px;padding:10px}
+  .pdv-pro-product-image{display:block;width:100%;height:102px;margin:-1px 0 9px;border:1px solid rgba(246,232,214,.1);border-radius:6px;background:#161513;object-fit:cover}
+  .pdv-pro-product h5{margin-top:8px}
+  .garcom-menu-item{min-height:204px;padding:8px}
+  .garcom-menu-item-image{display:block;width:100%;height:92px;margin:-1px 0 8px;border:1px solid rgba(255,255,255,.09);border-radius:6px;background:#161513;object-fit:cover}
+  .garcom-menu-item strong{margin-top:8px}
+
+  /* Alerta de pedido pronto: a mesa pisca até o status mudar */
+  @keyframes garcomReadyBlink{0%,100%{border-color:#ff5a1f;box-shadow:0 0 0 2px rgba(255,90,31,.18),0 0 0 rgba(255,90,31,0)}50%{border-color:#ffd083;box-shadow:0 0 0 4px rgba(255,208,131,.26),0 0 26px rgba(255,125,74,.42)}}
+  .garcom-table-card.ready{border-color:#ff5a1f;background:linear-gradient(145deg,rgba(139,67,31,.72),#281b15);animation:garcomReadyBlink 1.05s ease-in-out infinite}
+  .garcom-table-card.ready em{color:#ffd083}
+  .garcom-table-card.ready small{color:#ffe0bd;font-weight:700}
+  .garcom-ready-badge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:#ffd083;font:800 9px 'IBM Plex Mono',monospace;text-transform:uppercase}
+  .garcom-ready-badge:before{content:'●';color:#ff6b39;animation:garcomReadyDot .75s ease-in-out infinite}
+  .garcom-ready-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .garcom-ready-actions .garcom-ready-badge{margin-top:0}
+  .garcom-pickup-button{min-height:28px;padding:0 9px;border:1px solid #ffd083;border-radius:6px;background:#ffd083;color:#2b1609;font:800 9px 'IBM Plex Mono',monospace;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  .garcom-pickup-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .garcom-pickup-button:disabled{opacity:.55;cursor:not-allowed}
+  .garcom-table-card.acknowledged{border-color:rgba(143,221,164,.42);background:linear-gradient(145deg,rgba(62,102,70,.28),#191715)}
+  .garcom-table-card.acknowledged em{color:#9be6aa}
+  .garcom-picked-badge{display:inline-flex;align-items:center;margin-top:7px;padding:4px 7px;border:1px solid rgba(143,221,164,.28);border-radius:999px;color:#b9e8c3;font:700 8px 'IBM Plex Mono',monospace;text-transform:uppercase}
+  @keyframes garcomReadyDot{50%{opacity:.25}}
+
+  /* Histórico individual do garçom */
+  .garcom-history-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+  .garcom-history-kpi{padding:11px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035)}
+  .garcom-history-kpi span{display:block;color:#958a81;font:700 8px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+  .garcom-history-kpi strong{display:block;margin-top:6px;color:#fff;font:700 21px/.9 'Barlow Condensed',Arial,sans-serif}
+  .garcom-history-list{display:grid;gap:8px;max-height:52vh;overflow:auto}
+  .garcom-history-empty{padding:25px 12px;border:1px dashed rgba(255,255,255,.14);border-radius:9px;color:#948980;text-align:center;font-size:11px}
+  @media(max-width:620px){.garcom-history-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pdv-pro-product{min-height:220px}.pdv-pro-product-image{height:86px}.garcom-menu-item{min-height:190px}.garcom-menu-item-image{height:78px}}
